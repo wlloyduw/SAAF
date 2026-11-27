@@ -22,6 +22,9 @@ echo "Creating AWS Registry..."
 region=$(aws configure get region)
 aws ecr create-repository --repository-name saaf-functions --image-scanning-configuration scanOnPush=true
 
+echo "Sleeping for 5 seconds to allow time for the Registry to become available..."
+sleep 5
+
 echo "Pushing Docker Image..."
 registryID=$(aws ecr describe-registry | jq '.registryId' | tr -d '"')
 docker tag ${function}:latest ${registryID}.dkr.ecr.${region}.amazonaws.com/saaf-functions:${function}
